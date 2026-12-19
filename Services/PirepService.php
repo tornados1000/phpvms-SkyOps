@@ -77,16 +77,21 @@ class PirepService
 
         // Network filter (via pirep_field_values)
         if (!empty($f['network'])) {
-            $net = $f['network'];
-            if (strtoupper($net) === 'OFFLINE') {
-                // No network field value exists
-                $q->whereDoesntHave('field_values', fn($fv) =>
-                    $fv->where('slug', 'network-online')
+            $net = strtoupper(trim($f['network']));
+            // Same rule as SkyOpsHelper::network(): the value trimmed and upper-cased; no field or an
+            // empty value counts as OFFLINE (DisposableBasic writes OFFLINE explicitly when a pilot
+            // was never seen online).
+            if ($net === 'OFFLINE') {
+                $q->where(fn($w) => $w
+                    ->whereDoesntHave('field_values', fn($fv) => $fv->where('slug', 'network-online'))
+                    ->orWhereHas('field_values', fn($fv) => $fv
+                        ->where('slug', 'network-online')
+                        ->whereRaw("UPPER(TRIM(COALESCE(value, ''))) IN ('OFFLINE', '')"))
                 );
             } else {
-                $q->whereHas('field_values', fn($fv) =>
-                    $fv->where('slug', 'network-online')
-                       ->where('value', $net)
+                $q->whereHas('field_values', fn($fv) => $fv
+                    ->where('slug', 'network-online')
+                    ->whereRaw('UPPER(TRIM(value)) = ?', [$net])
                 );
             }
         }
@@ -176,6 +181,8 @@ class PirepService
                     ->select('value')
                     ->distinct()
                     ->pluck('value')
+                    ->map(fn($v) => strtoupper(trim((string) $v)))
+                    ->filter(fn($v) => $v !== '')
                     ->push('OFFLINE')
                     ->unique()
                     ->sort()

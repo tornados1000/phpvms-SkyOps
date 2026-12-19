@@ -239,7 +239,9 @@ class SkyOpsHelper
         // or a constrained load: 'field_values' => fn($q) => $q->where('slug', 'network-online')
         if (method_exists($pirep, 'getRelation') && $pirep->relationLoaded('field_values')) {
             $fv = $pirep->field_values->firstWhere('slug', 'network-online');
-            return $fv ? strtoupper(trim($fv->value)) : 'OFFLINE';
+            $net = $fv ? strtoupper(trim((string) $fv->value)) : '';
+            // No field or an empty value both mean the flight was not seen on a network.
+            return $net !== '' ? $net : 'OFFLINE';
         }
 
         return 'OFFLINE';
