@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.1.6] — 2026-12-19
+
+### Fixed
+- **Network filter "OFFLINE" finds every offline flight.** It only matched PIREPs without a
+  network field and missed those where the field says OFFLINE (Disposable Basic writes that
+  explicitly when a pilot was never seen online), although the list already showed them as
+  OFFLINE. Filter, list and the network dropdown now use the same rule: the value trimmed and
+  upper-cased, a missing or empty value counts as OFFLINE. / **Netzwerkfilter „OFFLINE“ findet jeden
+  Offline-Flug.** Er fand nur PIREPs ohne Netzwerkfeld und übersah die, in denen ausdrücklich
+  OFFLINE steht (Disposable Basic schreibt das, wenn ein Pilot nie online gesehen wurde),
+  obwohl die Liste sie schon als OFFLINE zeigte. Filter, Liste und Netzwerk-Auswahl nutzen jetzt
+  dieselbe Regel: Wert ohne Leerzeichen in Großbuchstaben, fehlender oder leerer Wert gilt als OFFLINE.
+
+---
+
+## [1.1.5] — 2026-12-14
+
+### Changed
+- **Softest-landing ranking counts every landing again.** The -50 fpm lower bound from
+  1.1.4 is removed: genuinely soft touchdowns (e.g. -25 fpm) were hidden and the column
+  showed a harder landing than the pilot actually made. / **Weichste Landung zählt wieder
+  jede Landung.** Die −50-fpm-Grenze aus 1.1.4 ist gestrichen; echte weiche Aufsetzer
+  (z. B. −25 fpm) fehlten, die Spalte zeigte eine härtere Landung als geflogen.
+
+---
+
 ## [1.1.4] — 2026-11-19
 
 ### Changed

@@ -4,6 +4,8 @@
     PHPVMS_ROOT=/path/to/phpvms /path/to/phpvms/vendor/bin/phpunit -c phpunit.xml
   Needs a phpVMS 7 install with a test database (name contains "test"/"sandbox" or is "phpvms7").
   Every test runs inside a transaction that is rolled back.
+  tests/NetworkFilterTest.php uses the phpVMS test case (fresh in-memory database) and runs from the
+  phpVMS root instead:  vendor/bin/phpunit /path/to/SkyOps/tests/NetworkFilterTest.php
 -->
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          bootstrap="tests/bootstrap.php" colors="true" testdox="true" cacheDirectory="/tmp/skyopsunit.cache"
@@ -11,6 +13,7 @@
   <testsuites>
     <testsuite name="SkyOps">
       <directory suffix="Test.php">tests</directory>
+      <exclude>tests/NetworkFilterTest.php</exclude>
     </testsuite>
   </testsuites>
 </phpunit>
